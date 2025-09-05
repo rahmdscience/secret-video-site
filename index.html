@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veeo! - Kanal Komik Video Anda</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Yuji+Syuku&family=Yomogi&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Kustom untuk Gaya Komik & Fungsionalitas -->
+    <style>
+      /* --- SISTEM TEMA BARU --- */
+      :root {
+        --bg-color: #fde047;
+        --bg-image: radial-gradient(
+            circle at 25px 25px,
+            rgba(0, 0, 0, 0.15) 2%,
+            transparent 0%
+          ),
+          radial-gradient(
+            circle at 75px 75px,
+            rgba(0, 0, 0, 0.15) 2%,
+            transparent 0%
+          );
+        --bg-size: 100px 100px;
+        --main-font: "Comic Neue", cursive;
+        --title-font: "Bangers", cursive;
+        --button-font: "Bangers", cursive;
+        --title-color: #2563eb;
+        --title-shadow-color: #ef4444;
+        --title-stroke-width: 2px;
+        --header-accent-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23FBBF24' stroke='black' stroke-width='4' d='M100 0 L121.2 60.9 L180.9 69.1 L139.1 110.9 L150 172.1 L100 140 L50 172.1 L60.9 110.9 L19.1 69.1 L78.8 60.9 Z' transform='translate(0,0) rotate(0 100 100)'/%3E%3Cpath fill='%23FBBF24' stroke='black' stroke-width='4' d='M100 0 L121.2 60.9 L180.9 69.1 L139.1 110.9 L150 172.1 L100 140 L50 172.1 L60.9 110.9 L19.1 69.1 L78.8 60.9 Z' transform='translate(0,0) rotate(22.5 100 100)'/%3E%3C/svg%3E");
+        --panel-shadow: 8px 8px 0 rgba(0, 0, 0, 0.2);
+        --button-shadow: 5px 5px 0 black;
+        --button-active-transform: translate(5px, 5px);
+        --accent-color: #3b82f6;
+        --header-color: #ef4444;
+      }
+
+      body.theme-jepang {
+        --bg-color: #ffffff;
+        --bg-image: repeating-linear-gradient(
+          135deg,
+          #e5e7eb 0,
+          #e5e7eb 1px,
+          transparent 1px,
+          transparent 10px
+        );
+        --bg-size: auto;
+        --main-font: "Yomogi", cursive;
+        --title-font: "Yuji Syuku", serif;
+        --button-font: "Yuji Syuku", serif;
+        --title-color: #000000;
+        --title-shadow-color: #ef4444;
+        --title-stroke-width: 1px;
+        --header-accent-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23ef4444' stroke='black' stroke-width='6'/%3E%3C/svg%3E");
+        --panel-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+        --button-shadow: 3px 3px 0 black;
+        --button-active-transform: translate(3px, 3px);
+        --accent-color: #1f2937;
+        --header-color: #dc2626;
+      }
+
+      body {
+        font-family: var(--main-font);
+        background-color: var(--bg-color);
+        background-image: var(--bg-image);
+        background-size: var(--bg-size);
+        transition: background-color 0.3s ease, font-family 0.3s ease;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' stroke-width='2' stroke='black' fill='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='none' d='M0 0h24v24H0z' fill='none'/%3E%3Cpath d='M8 13v-5.5a1.5 1.5 0 0 1 3 0v5.5' /%3E%3Cpath d='M11 13v-3.5a1.5 1.5 0 0 1 3 0v3.5' /%3E%3Cpath d='M14 13v-2.5a1.5 1.5 0 0 1 3 0v2.5' /%3E%3Cpath d='M17 13v-1.5a1.5 1.5 0 0 1 3 0v1.5' /%3E%3Cpath d='M8 13a6 6 0 0 0 6 6h2a6 6 0 0 0 6 -6v-3' /%3E%3C/svg%3E"),
+          auto;
+      }
+
+      button,
+      a,
+      input[type="range"],
+      [onclick],
+      .cursor-pointer {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' stroke-width='2' stroke='black' fill='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='none' d='M0 0h24v24H0z' fill='none'/%3E%3Cpath d='M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5' /%3E%3Cpath d='M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5' /%3E%3Cpath d='M14 10.5a1.5 1.5 0 0 1 3 0v1.5' /%3E%3Cpath d='M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-1.2 -2c-.312 -.52 -.106 -1.13 .442 -1.4l3.5 -1.5c.873 -.372 1.838 -.202 2.53 .428l2.5 2.2' /%3E%3C/svg%3E")
+            4 0,
+          pointer;
+      }
+
+      .font-comic-title {
+        font-family: var(--title-font);
+        color: var(--title-color);
+        letter-spacing: 3px;
+        -webkit-text-stroke: var(--title-stroke-width) black;
+        text-shadow: 3px 3px 0 var(--title-shadow-color);
+        transition: all 0.3s ease;
+      }
+
+      .comic-button {
+        border: 3px solid black;
+        box-shadow: var(--button-shadow);
+        transition: all 0.1s ease-in-out;
+        font-family: var(--button-font);
+        letter-spacing: 1px;
+      }
+      .comic-button:active {
+        transform: var(--button-active-transform);
+        box-shadow: none;
+      }
+      .comic-button:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: var(--button-active-transform);
+      }
+
+      .comic-panel {
+        border: 4px solid black;
+        border-radius: 0.25rem;
+        background-color: white;
+        box-shadow: var(--panel-shadow);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .comic-input {
+        border: 3px solid black;
+        padding: 0.5rem 1rem;
+        border-radius: 0.25rem;
+        outline: none;
+        transition: box-shadow 0.2s;
+        font-family: var(--main-font);
+        font-weight: bold;
+      }
+      .comic-input:focus {
+        box-shadow: 0 0 0 4px var(--accent-color);
+      }
+
+      #videoUploadInput {
+        display: none;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 10px;
+        width: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #fef9c3;
+        border-left: 2px solid black;
+        border-right: 2px solid black;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: var(--accent-color);
+        border: 3px solid black;
+      }
+
+      .title-burst {
+        position: relative;
+        display: inline-block;
+      }
+      .title-burst::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 150%;
+        height: 150%;
+        background-image: var(--header-accent-image);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        transition: background-image 0.3s ease;
+      }
+
+      #comicAlertModal .comic-panel {
+        background-image: url("data:image/svg+xml,%3Csvg width='300' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L290 10 L290 190 L10 190 Z' fill='white' stroke='black' stroke-width='4'/%3E%3Cpath d='M150 190 L130 220 L170 190 Z' fill='white' stroke='black' stroke-width='4'/%3E%3C/svg%3E");
+        background-size: 100% 100%;
+        border: none;
+        box-shadow: none;
+        padding: 3rem 2rem 4rem 2rem;
+        text-align: center;
+      }
+
+      #videoControls {
+        background-image: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.7) 50%,
+            transparent
+          ),
+          radial-gradient(
+            circle at 2px 2px,
+            rgba(0, 0, 0, 0.4) 1px,
+            transparent 0
+          );
+        background-size: auto, 4px 4px;
+      }
+      .comic-progress-bar-track {
+        height: 20px;
+        border: 3px solid black;
+        padding: 2px;
+        background-color: #4b5563;
+      }
+      .comic-progress-bar-fill {
+        width: 0%;
+      }
+
+      input[type="range"].volume-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        width: 100px;
+      }
+      input[type="range"].volume-slider::-webkit-slider-runnable-track {
+        height: 14px;
+        background: #e5e7eb;
+        border: 3px solid black;
+      }
+      input[type="range"].volume-slider::-moz-range-track {
+        height: 14px;
+        background: #e5e7eb;
+        border: 3px solid black;
+      }
+      input[type="range"].volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        background: #fde047;
+        border: 3px solid black;
+        margin-top: -8px;
+      }
+      input[type="range"].volume-slider::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        background: #fde047;
+        border: 3px solid black;
+      }
+
+      #mainPlayerWrapper {
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      .fullscreen-active {
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        z-index: 50;
+      }
+
+      @keyframes shake {
+        10%,
+        90% {
+          transform: translate3d(-1px, 0, 0);
+        }
+        20%,
+        80% {
+          transform: translate3d(2px, 0, 0);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translate3d(-4px, 0, 0);
+        }
+        40%,
+        60% {
+          transform: translate3d(4px, 0, 0);
+        }
+      }
+      .animate-shake {
+        animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.7) rotate(-5deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      .animate-zoom-in {
+        animation: zoomIn 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .animate-pop {
+        animation: pop 0.2s ease-in-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.4s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="text-gray-900">
+    <!-- Modal untuk Alert Komik -->
+    <div
+      id="comicAlertModal"
+      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div class="comic-panel w-full max-w-sm relative">
+        <p id="comicAlertText" class="font-comic-title text-3xl"></p>
+        <button
+          id="closeComicAlert"
+          class="absolute -bottom-8 left-1/2 -translate-x-1/2 comic-button bg-red-600 text-white px-6 py-1 text-2xl"
+        >
+          OK!
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal untuk Playlist -->
+    <div
+      id="playlistModal"
+      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div class="comic-panel w-full max-w-md p-6">
+        <h2 id="playlistTitle" class="font-comic-title text-3xl mb-4">
+          Playlist!
+        </h2>
+        <div
+          id="playlistList"
+          class="space-y-2 mb-4 max-h-40 overflow-y-auto custom-scrollbar pr-2"
+        ></div>
+        <div class="flex space-x-2">
+          <input
+            type="text"
+            id="newPlaylistName"
+            placeholder="Playlist Baru..."
+            class="comic-input w-full"
+          />
+          <button id="createNewPlaylistBtn" class="comic-button p-2 text-2xl">
+            BUAT!
+          </button>
+        </div>
+        <button
+          id="closePlaylistModal"
+          class="absolute -top-3 -right-3 comic-button bg-red-600 text-white rounded-full h-10 w-10 text-2xl"
+        >
+          X
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal untuk Kode Rahasia -->
+    <div
+      id="secretCodeModal"
+      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div class="comic-panel w-full max-w-sm p-6">
+        <h2 id="secretCodeTitle" class="font-comic-title text-3xl mb-4">
+          Kode Rahasia!
+        </h2>
+        <p id="secretCodePrompt" class="font-bold mb-4">
+          Masukkan kode rahasia untuk melanjutkan, Agen!
+        </p>
+        <input
+          type="text"
+          id="secretCodeInput"
+          class="comic-input w-full mb-4"
+        />
+        <div class="flex justify-end space-x-2">
+          <button
+            id="cancelCodeBtn"
+            class="comic-button bg-gray-400 text-white p-2 text-2xl"
+          >
+            BATAL
+          </button>
+          <button
+            id="submitCodeBtn"
+            class="comic-button bg-green-500 text-white p-2 text-2xl"
+          >
+            MASUK!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal untuk Preview & Detail Video -->
+    <div
+      id="previewModal"
+      class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div class="comic-panel w-full max-w-lg p-6">
+        <h2 id="previewTitle" class="font-comic-title text-3xl mb-4">
+          PREVIEW & DETAIL!
+        </h2>
+        <div class="comic-panel overflow-hidden mb-4">
+          <video
+            id="previewVideoPlayer"
+            class="w-full aspect-video bg-black"
+            controls
+          ></video>
+        </div>
+        <div class="space-y-4">
+          <input
+            type="text"
+            id="previewTitleInput"
+            placeholder="Judul Video..."
+            class="comic-input w-full text-xl"
+          />
+          <textarea
+            id="previewDescriptionInput"
+            placeholder="Deskripsi Video..."
+            rows="4"
+            class="comic-input w-full"
+          ></textarea>
+          <div class="mt-4">
+            <label id="tagLabel" class="font-bold block mb-2"
+              >Tag/Kategori:</label
+            >
+            <div
+              id="selectedTagsContainer"
+              class="flex flex-wrap gap-2 mb-2"
+            ></div>
+            <input
+              type="text"
+              id="previewTagInput"
+              placeholder="Tambah tag & tekan Enter..."
+              class="comic-input w-full"
+            />
+            <div
+              id="suggestedTagsContainer"
+              class="flex flex-wrap gap-2 mt-2 max-h-24 overflow-y-auto custom-scrollbar p-1 border-2 border-dashed border-gray-400"
+            ></div>
+          </div>
+        </div>
+        <div class="flex justify-end space-x-2 mt-6">
+          <button
+            id="cancelPreviewBtn"
+            class="comic-button bg-gray-400 text-white p-2 text-2xl"
+          >
+            BATAL
+          </button>
+          <button
+            id="finalizeUploadBtn"
+            class="comic-button bg-green-500 text-white p-2 text-2xl"
+          >
+            UNGGAH SEKARANG!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto p-4 md:p-6 lg:p-8">
+      <header
+        class="flex flex-col md:flex-row justify-between items-center mb-10 text-center"
+      >
+        <div class="title-burst">
+          <h1 class="font-comic-title text-7xl transform -rotate-3">Veeo!</h1>
+        </div>
+        <div class="flex items-center space-x-4 mt-8 md:mt-0">
+          <button
+            id="themeSwitchBtn"
+            class="comic-button bg-gray-800 text-white py-2 px-4 text-2xl"
+            title="Ganti Tema"
+          >
+            🎨
+          </button>
+          <button
+            id="langSwitchBtn"
+            class="comic-button bg-purple-600 text-white py-2 px-4 text-2xl"
+          >
+            EN
+          </button>
+          <button
+            id="uploadButton"
+            class="comic-button bg-yellow-400 text-black py-2 px-8 rounded-lg cursor-pointer text-3xl"
+          >
+            <span>UNGGAH!</span>
+          </button>
+        </div>
+        <input type="file" id="videoUploadInput" accept="video/*" />
+      </header>
+
+      <main id="mainContent" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-4">
+          <div
+            id="mainPlayerWrapper"
+            class="comic-panel overflow-hidden relative"
+          >
+            <div
+              id="playerPlaceholder"
+              class="aspect-video flex items-center justify-center bg-gray-200 p-4"
+            >
+              <div class="text-center text-gray-400">
+                <div class="font-comic-title text-5xl">WHOOSH!</div>
+                <p>KLIK 'UNGGAH!' UNTUK MEMULAI AKSI!</p>
+              </div>
+            </div>
+            <div
+              id="customVideoPlayerContainer"
+              class="relative group hidden w-full h-full"
+            >
+              <video
+                id="mainVideoPlayer"
+                class="w-full h-full aspect-video bg-black"
+              ></video>
+              <div
+                id="videoControls"
+                class="absolute bottom-0 left-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <div
+                  id="progressContainer"
+                  class="w-full comic-progress-bar-track cursor-pointer mb-2"
+                >
+                  <div id="progressFill" class="bg-blue-500 h-full"></div>
+                </div>
+                <div class="flex items-center space-x-4">
+                  <button
+                    id="playPauseBtnSmall"
+                    class="text-white text-2xl"
+                  ></button>
+                  <div class="flex items-center space-x-2">
+                    <span
+                      id="volumeIcon"
+                      class="text-white cursor-pointer"
+                    ></span>
+                    <input
+                      type="range"
+                      id="volumeBar"
+                      class="volume-slider"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value="1"
+                    />
+                  </div>
+                  <span class="flex-grow"></span>
+                  <button
+                    id="fullscreenBtn"
+                    class="text-white text-2xl"
+                  ></button>
+                  <span
+                    id="timeDisplay"
+                    class="text-white text-lg font-mono font-bold bg-black/50 px-2 rounded"
+                    >00:00/00:00</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="comic-panel p-6">
+              <h2 id="videoTitle" class="font-bold text-3xl truncate">
+                Pilih sebuah video...
+              </h2>
+              <p id="uploadDate" class="text-sm text-gray-500 mb-4">
+                Tanggal tidak diketahui
+              </p>
+              <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0 mb-4"
+              >
+                <div class="flex items-center space-x-2 flex-wrap gap-2">
+                  <button
+                    id="likeBtn"
+                    class="comic-button bg-green-500 text-white p-2 flex items-center space-x-1 text-xl"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333V19a1 1 0 001 1h8a1 1 0 001-1v-8.667l-4.223-4.222a1 1 0 00-1.414 0L6 10.333z"
+                      /></svg
+                    ><span id="likeCount">0</span>
+                  </button>
+                  <button
+                    id="dislikeBtn"
+                    class="comic-button bg-red-600 text-white p-2 flex items-center space-x-1 text-xl"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667V1a1 1 0 00-1-1H5a1 1 0 00-1 1v8.667l4.223 4.222a1 1 0 001.414 0L14 9.667z"
+                      /></svg
+                    ><span id="dislikeCount">0</span>
+                  </button>
+                  <button
+                    id="watchLaterBtn"
+                    class="comic-button bg-blue-500 text-white p-2 text-xl"
+                  >
+                    NANTI!
+                  </button>
+                  <button
+                    id="addToPlaylistBtn"
+                    class="comic-button bg-purple-600 text-white p-2 text-xl"
+                  >
+                    PLAYLIST!
+                  </button>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <a
+                    id="downloadVideoBtn"
+                    class="comic-button bg-orange-500 text-white p-2 text-xl block"
+                    >UNDUH!</a
+                  >
+                </div>
+              </div>
+              <div
+                class="mt-4 pt-4 border-t-4 border-black border-dashed bg-yellow-50 p-4"
+              >
+                <h3 id="descriptionHeader" class="font-bold text-lg mb-2">
+                  Deskripsi:
+                </h3>
+                <p
+                  id="videoDescription"
+                  class="text-gray-700 font-bold whitespace-pre-wrap"
+                >
+                  Deskripsi akan muncul di sini saat video dipilih.
+                </p>
+                <div
+                  id="videoTagsContainer"
+                  class="mt-4 flex flex-wrap gap-2"
+                ></div>
+              </div>
+            </div>
+
+            <div class="comic-panel p-6">
+              <h3 id="commentsHeader" class="font-comic-title text-3xl mb-4">
+                KOMENTAR!
+              </h3>
+              <form id="commentForm" class="space-y-3">
+                <input
+                  type="text"
+                  id="usernameInput"
+                  placeholder="Nama Panggilan Anda... (pintasan: /)"
+                  class="comic-input w-full"
+                  required
+                />
+                <textarea
+                  id="commentInput"
+                  placeholder="Tulis komentar..."
+                  rows="3"
+                  class="comic-input w-full"
+                  required
+                ></textarea>
+                <button
+                  type="submit"
+                  id="submitCommentBtn"
+                  class="comic-button bg-green-500 text-white text-2xl px-6 py-1"
+                >
+                  KIRIM!
+                </button>
+              </form>
+              <div class="mt-6 pt-4 border-t-4 border-black border-dashed">
+                <div
+                  id="commentList"
+                  class="space-y-4 max-h-96 overflow-y-auto custom-scrollbar pr-2"
+                >
+                  <p
+                    id="commentPlaceholder"
+                    class="text-gray-500 font-bold text-center"
+                  >
+                    Jadilah yang pertama berkomentar!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="comic-panel p-4 space-y-3">
+            <h3
+              id="recommendationsHeader"
+              class="font-comic-title text-4xl text-center"
+            >
+              TONTON JUGA!
+            </h3>
+            <div
+              id="recommendationsPanel"
+              class="max-h-[calc(100vh-200px)] overflow-y-auto space-y-4 custom-scrollbar pr-2"
+            >
+              <p
+                id="recommendationsPlaceholder"
+                class="text-center font-bold text-gray-500 py-10"
+              >
+                ZAP! Unggah lebih dari satu video untuk melihat rekomendasi!
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- TypeScript Logic -->
+    <script type="module">
+      // --- KONFIGURASI & STATE ---
+      const UPLOAD_SECRET_CODE = "rahmadsainsalhafidz123gantengbangetwk";
+      let videoCollection = [];
+      let playlists = [];
+      let watchLaterList = [];
+      let currentVideoId = null;
+      let pendingFile = null;
+      let allTags = new Set();
+      let pendingTags = new Set();
+      let currentLanguage = "id";
+      let currentTheme = "amerika";
+
+      // --- REFERENSI DOM ---
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const themeSwitchBtn = document.getElementById("themeSwitchBtn");
+      const langSwitchBtn = document.getElementById("langSwitchBtn");
+      const videoUploadInput = document.getElementById("videoUploadInput");
+      const uploadButton = document.getElementById("uploadButton");
+      const mainVideoPlayer = document.getElementById("mainVideoPlayer");
+      const mainPlayerWrapper = document.getElementById("mainPlayerWrapper");
+      const playerPlaceholder = document.getElementById("playerPlaceholder");
+      const customPlayerContainer = document.getElementById(
+        "customVideoPlayerContainer"
+      );
+      const recommendationsPanel = document.getElementById(
+        "recommendationsPanel"
+      );
+      const recommendationsPlaceholder = document.getElementById(
+        "recommendationsPlaceholder"
+      );
+      const videoTitle = document.getElementById("videoTitle");
+      const uploadDate = document.getElementById("uploadDate");
+      const videoDescription = document.getElementById("videoDescription");
+      const descriptionHeader = document.getElementById("descriptionHeader");
+      const likeBtn = document.getElementById("likeBtn");
+      const dislikeBtn = document.getElementById("dislikeBtn");
+      const likeCount = document.getElementById("likeCount");
+      const dislikeCount = document.getElementById("dislikeCount");
+      const watchLaterBtn = document.getElementById("watchLaterBtn");
+      const addToPlaylistBtn = document.getElementById("addToPlaylistBtn");
+      const downloadVideoBtn = document.getElementById("downloadVideoBtn");
+      const playPauseBtnSmall = document.getElementById("playPauseBtnSmall");
+      const volumeBar = document.getElementById("volumeBar");
+      const volumeIcon = document.getElementById("volumeIcon");
+      const timeDisplay = document.getElementById("timeDisplay");
+      const playlistModal = document.getElementById("playlistModal");
+      const playlistTitle = document.getElementById("playlistTitle");
+      const closePlaylistModal = document.getElementById("closePlaylistModal");
+      const playlistList = document.getElementById("playlistList");
+      const newPlaylistName = document.getElementById("newPlaylistName");
+      const createNewPlaylistBtn = document.getElementById(
+        "createNewPlaylistBtn"
+      );
+      const comicAlertModal = document.getElementById("comicAlertModal");
+      const comicAlertText = document.getElementById("comicAlertText");
+      const closeComicAlert = document.getElementById("closeComicAlert");
+      const commentsHeader = document.getElementById("commentsHeader");
+      const commentForm = document.getElementById("commentForm");
+      const usernameInput = document.getElementById("usernameInput");
+      const commentInput = document.getElementById("commentInput");
+      const commentList = document.getElementById("commentList");
+      const commentPlaceholder = document.getElementById("commentPlaceholder");
+      const submitCommentBtn = document.getElementById("submitCommentBtn");
+      const secretCodeModal = document.getElementById("secretCodeModal");
+      const secretCodeTitle = document.getElementById("secretCodeTitle");
+      const secretCodePrompt = document.getElementById("secretCodePrompt");
+      const secretCodeInput = document.getElementById("secretCodeInput");
+      const submitCodeBtn = document.getElementById("submitCodeBtn");
+      const cancelCodeBtn = document.getElementById("cancelCodeBtn");
+      const progressContainer = document.getElementById("progressContainer");
+      const progressFill = document.getElementById("progressFill");
+      const previewModal = document.getElementById("previewModal");
+      const previewTitle = document.getElementById("previewTitle");
+      const previewVideoPlayer = document.getElementById("previewVideoPlayer");
+      const previewTitleInput = document.getElementById("previewTitleInput");
+      const previewDescriptionInput = document.getElementById(
+        "previewDescriptionInput"
+      );
+      const finalizeUploadBtn = document.getElementById("finalizeUploadBtn");
+      const cancelPreviewBtn = document.getElementById("cancelPreviewBtn");
+      const tagLabel = document.getElementById("tagLabel");
+      const selectedTagsContainer = document.getElementById(
+        "selectedTagsContainer"
+      );
+      const previewTagInput = document.getElementById("previewTagInput");
+      const suggestedTagsContainer = document.getElementById(
+        "suggestedTagsContainer"
+      );
+      const videoTagsContainer = document.getElementById("videoTagsContainer");
+      const recommendationsHeader = document.getElementById(
+        "recommendationsHeader"
+      );
+
+      // --- ICONS ---
+      const playIconSmallSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 4v16l13 -8z" /></svg>`;
+      const pauseIconSmallSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 5v14" /><path d="M18 5v14" /></svg>`;
+      const volumeHighSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></svg>`;
+      const volumeMuteSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /><path d="M16 12l4 4m0 -4l-4 4" /></svg>`;
+      const fullscreenEnterSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 8v-2a2 2 0 0 1 2 -2h2" /><path d="M4 16v2a2 2 0 0 0 2 2h2" /><path d="M16 4h2a2 2 0 0 1 2 2v2" /><path d="M16 20h2a2 2 0 0 0 2 -2v-2" /></svg>`;
+      const fullscreenExitSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 19v-2a2 2 0 0 0 -2 -2h-2" /><path d="M15 5v2a2 2 0 0 1 -2 2h-2" /><path d="M5 15h2a2 2 0 0 1 2 2v2" /><path d="M5 9h2a2 2 0 0 0 2 -2v-2" /></svg>`;
+
+      // --- SISTEM BAHASA ---
+      const translations = {
+        id: {
+          title: "Veeo! - Kanal Komik Video Anda",
+          uploadButtonText: "UNGGAH!",
+          langSwitchButtonText: "EN",
+          playerPlaceholderTitle: "WHOOSH!",
+          playerPlaceholderSubtitle: "KLIK 'UNGGAH!' UNTUK MEMULAI AKSI!",
+          videoTitlePlaceholder: "Pilih sebuah video...",
+          uploadDatePlaceholder: "Tanggal tidak diketahui",
+          watchLaterButton: "NANTI!",
+          playlistButton: "PLAYLIST!",
+          downloadButton: "UNDUH!",
+          descriptionHeader: "Deskripsi:",
+          descriptionPlaceholder:
+            "Deskripsi akan muncul di sini saat video dipilih.",
+          commentsHeader: "KOMENTAR!",
+          usernamePlaceholder: "Nama Panggilan Anda... (pintasan: /)",
+          commentPlaceholder: "Tulis komentar...",
+          submitCommentButton: "KIRIM!",
+          noCommentsYet: "Jadilah yang pertama berkomentar!",
+          recommendationsHeader: "TONTON JUGA!",
+          recommendationsPlaceholder:
+            "ZAP! Unggah lebih dari satu video untuk melihat rekomendasi!",
+          secretCodeTitle: "Kode Rahasia!",
+          secretCodePrompt: "Masukkan kode rahasia untuk melanjutkan, Agen!",
+          cancelButton: "BATAL",
+          submitCodeButton: "MASUK!",
+          previewTitle: "PREVIEW & DETAIL!",
+          previewTitlePlaceholder: "Judul Video...",
+          previewDescPlaceholder: "Deskripsi Video...",
+          tagLabel: "Tag/Kategori:",
+          tagPlaceholder: "Tambah tag & tekan Enter...",
+          finalizeUploadButton: "UNGGAH SEKARANG!",
+          playlistTitle: "Playlist!",
+          newPlaylistPlaceholder: "Playlist Baru...",
+          createPlaylistButton: "BUAT!",
+          noPlaylistsYet: "Belum ada playlist.",
+          alertOkButton: "OK!",
+          alertVideoFirst: "Pilih video dulu, Jagoan!",
+          alertCommentFirst: "Pilih video dulu untuk berkomentar!",
+          alertTitleEmpty: "Judul tidak boleh kosong, Bos!",
+          uploadDatePrefix: "Diupload pada",
+        },
+        en: {
+          title: "Veeo! - Your Comic Video Channel",
+          uploadButtonText: "UPLOAD!",
+          langSwitchButtonText: "ID",
+          playerPlaceholderTitle: "WHOOSH!",
+          playerPlaceholderSubtitle: "CLICK 'UPLOAD!' TO START THE ACTION!",
+          videoTitlePlaceholder: "Select a video...",
+          uploadDatePlaceholder: "Date unknown",
+          watchLaterButton: "LATER!",
+          playlistButton: "PLAYLIST!",
+          downloadButton: "DOWNLOAD!",
+          descriptionHeader: "Description:",
+          descriptionPlaceholder:
+            "The description will appear here when a video is selected.",
+          commentsHeader: "COMMENTS!",
+          usernamePlaceholder: "Your Nickname... (shortcut: /)",
+          commentPlaceholder: "Write a comment...",
+          submitCommentButton: "SEND!",
+          noCommentsYet: "Be the first to comment!",
+          recommendationsHeader: "WATCH NEXT!",
+          recommendationsPlaceholder:
+            "ZAP! Upload more than one video to see recommendations!",
+          secretCodeTitle: "Secret Code!",
+          secretCodePrompt: "Enter the secret code to proceed, Agent!",
+          cancelButton: "CANCEL",
+          submitCodeButton: "ENTER!",
+          previewTitle: "PREVIEW & DETAILS!",
+          previewTitlePlaceholder: "Video Title...",
+          previewDescPlaceholder: "Video Description...",
+          tagLabel: "Tags/Categories:",
+          tagPlaceholder: "Add tag & press Enter...",
+          finalizeUploadButton: "UPLOAD NOW!",
+          playlistTitle: "Playlists!",
+          newPlaylistPlaceholder: "New Playlist...",
+          createPlaylistButton: "CREATE!",
+          noPlaylistsYet: "No playlists yet.",
+          alertOkButton: "OK!",
+          alertVideoFirst: "Select a video first, Hero!",
+          alertCommentFirst: "Select a video first to comment!",
+          alertTitleEmpty: "Title cannot be empty, Boss!",
+          uploadDatePrefix: "Uploaded on",
+        },
+      };
+
+      // --- FUNGSI BANTU ---
+      const formatDate = (date, lang) =>
+        new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
+          dateStyle: "long",
+          timeStyle: "short",
+        }).format(date);
+      const formatTime = (timeInSeconds) => {
+        const minutes = Math.floor(timeInSeconds / 60);
+        const seconds = Math.floor(timeInSeconds % 60);
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(
+          2,
+          "0"
+        )}`;
+      };
+      const showComicAlert = (translationKey) => {
+        const t = translations[currentLanguage];
+        const panel = comicAlertModal.querySelector(".comic-panel");
+        panel.classList.remove("animate-zoom-in");
+        comicAlertText.textContent = t[translationKey];
+        comicAlertModal.classList.remove("hidden");
+        void panel.offsetWidth;
+        panel.classList.add("animate-zoom-in");
+      };
+      const isMobile = () =>
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+      // --- FUNGSI RENDER ---
+      const renderRecommendations = () => {
+        recommendationsPanel.innerHTML = "";
+        const otherVideos = videoCollection.filter(
+          (video) => video.id !== currentVideoId
+        );
+        recommendationsPlaceholder.style.display =
+          otherVideos.length > 0 ? "none" : "block";
+
+        otherVideos.forEach((video) => {
+          const recCard = document.createElement("div");
+          recCard.className =
+            "flex items-start space-x-3 comic-panel p-2 cursor-pointer hover:bg-yellow-100 border-2 border-black";
+          recCard.onclick = () => playVideo(video.id);
+          recCard.innerHTML = `<div class="w-32 h-20 bg-gray-800 flex-shrink-0 border-2 border-black"><video src="${
+            video.url
+          }" class="w-full h-full object-cover" preload="metadata"></video></div><div><p class="font-bold text-base line-clamp-2">${
+            video.name
+          }</p><p class="text-sm text-gray-600 font-bold">${
+            video.tags.length > 0 ? video.tags[0] : "Video"
+          }</p><p class="text-xs text-gray-500">${
+            formatDate(video.uploadDate, currentLanguage).split(",")[0]
+          }</p></div>`;
+          recommendationsPanel.appendChild(recCard);
+        });
+      };
+
+      const renderPlaylists = () => {
+        const t = translations[currentLanguage];
+        playlistList.innerHTML = "";
+        if (playlists.length === 0) {
+          playlistList.innerHTML = `<p class="text-gray-500 text-center">${t.noPlaylistsYet}</p>`;
+        } else {
+          playlists.forEach((pl) => {
+            const isAdded = pl.videoIds.includes(currentVideoId);
+            const btn = document.createElement("button");
+            btn.className = `w-full text-left p-2 border-2 border-black font-bold rounded ${
+              isAdded ? "bg-green-300" : "bg-gray-100 hover:bg-yellow-100"
+            }`;
+            btn.textContent = pl.name;
+            btn.disabled = isAdded;
+            btn.onclick = () => addVideoToPlaylist(pl.id, currentVideoId);
+            playlistList.appendChild(btn);
+          });
+        }
+      };
+
+      const renderComments = (videoId) => {
+        commentList.innerHTML = "";
+        const video = videoCollection.find((v) => v.id === videoId);
+        const hasComments = video && video.comments.length > 0;
+        commentPlaceholder.classList.toggle("hidden", hasComments);
+
+        if (hasComments) {
+          video.comments.forEach((comment) => {
+            const commentEl = document.createElement("div");
+            commentEl.className = "comic-panel p-3 bg-yellow-50";
+            commentEl.innerHTML = `<div class="flex justify-between items-center mb-1"><p class="font-bold text-blue-600">${
+              comment.username
+            }</p><p class="text-xs text-gray-500">${formatDate(
+              comment.timestamp,
+              currentLanguage
+            )}</p></div><p class="text-gray-800">${comment.text}</p>`;
+            commentList.appendChild(commentEl);
+          });
+        }
+      };
+
+      const renderSelectedTags = () => {
+        selectedTagsContainer.innerHTML = "";
+        pendingTags.forEach((tag) => {
+          const tagEl = document.createElement("div");
+          tagEl.className =
+            "bg-blue-500 text-white font-bold text-sm px-2 py-1 flex items-center gap-1 border-2 border-black";
+          tagEl.innerHTML = `<span>${tag}</span><button data-tag="${tag}" class="remove-tag-btn font-mono bg-blue-700 w-4 h-4 flex items-center justify-center text-xs">x</button>`;
+          selectedTagsContainer.appendChild(tagEl);
+        });
+      };
+
+      const renderSuggestedTags = () => {
+        suggestedTagsContainer.innerHTML = "";
+        const availableTags = [...allTags].filter((t) => !pendingTags.has(t));
+        if (availableTags.length === 0) {
+          suggestedTagsContainer.innerHTML = `<p class="text-gray-400 text-sm">Belum ada tag.</p>`;
+        } else {
+          availableTags.forEach((tag) => {
+            const tagEl = document.createElement("button");
+            tagEl.className =
+              "bg-gray-200 text-gray-800 font-bold text-sm px-2 py-1 border-2 border-black hover:bg-yellow-300";
+            tagEl.textContent = tag;
+            tagEl.dataset.tag = tag;
+            suggestedTagsContainer.appendChild(tagEl);
+          });
+        }
+      };
+
+      const renderVideoTags = (videoId) => {
+        videoTagsContainer.innerHTML = "";
+        const video = videoCollection.find((v) => v.id === videoId);
+        if (video && video.tags && video.tags.length > 0) {
+          video.tags.forEach((tag) => {
+            const tagEl = document.createElement("span");
+            tagEl.className =
+              "bg-yellow-400 text-black font-bold text-sm px-3 py-1 border-2 border-black";
+            tagEl.textContent = tag;
+            videoTagsContainer.appendChild(tagEl);
+          });
+        }
+      };
+
+      // --- LOGIKA INTI ---
+      const playVideo = (id) => {
+        const video = videoCollection.find((v) => v.id === id);
+        if (!video) return;
+        const t = translations[currentLanguage];
+        currentVideoId = id;
+        playerPlaceholder.classList.add("hidden");
+        customPlayerContainer.classList.remove("hidden");
+        mainVideoPlayer.src = video.url;
+        mainVideoPlayer.load();
+        mainVideoPlayer.play();
+        videoTitle.textContent = video.name;
+        videoTitle.dataset.isPlaceholder = "false";
+        uploadDate.textContent = `${t.uploadDatePrefix} ${formatDate(
+          video.uploadDate,
+          currentLanguage
+        )}`;
+        uploadDate.dataset.isPlaceholder = "false";
+        videoDescription.textContent = video.description;
+        videoDescription.dataset.isPlaceholder = "false";
+        likeCount.textContent = video.likes;
+        dislikeCount.textContent = video.dislikes;
+        downloadVideoBtn.href = video.url;
+        downloadVideoBtn.download = video.name;
+        renderRecommendations();
+        renderComments(id);
+        renderVideoTags(id);
+      };
+
+      const handleFileUpload = (event) => {
+        const file = event.target.files[0];
+        if (!file || !file.type.startsWith("video/")) return;
+
+        pendingFile = file;
+        const tempUrl = URL.createObjectURL(file);
+        previewVideoPlayer.src = tempUrl;
+        previewTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
+        previewDescriptionInput.value = "";
+
+        pendingTags.clear();
+        renderSelectedTags();
+        renderSuggestedTags();
+
+        const panel = previewModal.querySelector(".comic-panel");
+        panel.classList.remove("animate-zoom-in");
+        previewModal.classList.remove("hidden");
+        void panel.offsetWidth;
+        panel.classList.add("animate-zoom-in");
+        previewTitleInput.focus();
+      };
+      const addVideoToPlaylist = (playlistId, videoId) => {
+        const playlist = playlists.find((p) => p.id === playlistId);
+        if (playlist && !playlist.videoIds.includes(videoId)) {
+          playlist.videoIds.push(videoId);
+          renderPlaylists();
+        }
+      };
+
+      // --- LOGIKA KONTROL PLAYER ---
+      const togglePlay = () =>
+        mainVideoPlayer.paused
+          ? mainVideoPlayer.play()
+          : mainVideoPlayer.pause();
+      const updatePlayButton = () => {
+        playPauseBtnSmall.innerHTML = mainVideoPlayer.paused
+          ? playIconSmallSVG
+          : pauseIconSmallSVG;
+      };
+      const updateProgressBar = () => {
+        const percentage =
+          mainVideoPlayer.duration > 0
+            ? (mainVideoPlayer.currentTime / mainVideoPlayer.duration) * 100
+            : 0;
+        progressFill.style.width = `${percentage}%`;
+        timeDisplay.textContent = `${formatTime(
+          mainVideoPlayer.currentTime
+        )}/${formatTime(mainVideoPlayer.duration || 0)}`;
+      };
+      const updateVolumeIcon = () => {
+        volumeIcon.innerHTML =
+          mainVideoPlayer.muted || mainVideoPlayer.volume === 0
+            ? volumeMuteSVG
+            : volumeHighSVG;
+      };
+
+      async function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          try {
+            await mainPlayerWrapper.requestFullscreen();
+            if (isMobile() && screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock("landscape");
+            }
+          } catch (err) {
+            console.error(
+              `Error attempting to enable full-screen mode: ${err.message} (${err.name})`
+            );
+          }
+        } else {
+          try {
+            await document.exitFullscreen();
+            if (isMobile() && screen.orientation && screen.orientation.unlock) {
+              screen.orientation.unlock();
+            }
+          } catch (err) {
+            console.error(
+              `Error attempting to exit full-screen mode: ${err.message} (${err.name})`
+            );
+          }
+        }
+      }
+
+      // --- PENGATURAN BAHASA & TEMA ---
+      function setLanguage(lang) {
+        currentLanguage = lang;
+        const t = translations[lang];
+
+        const setText = (el, text) => {
+          if (el) el.textContent = text;
+        };
+        const setPlaceholder = (el, text) => {
+          if (el) el.placeholder = text;
+        };
+
+        document.title = t.title;
+        setText(langSwitchBtn, t.langSwitchButtonText);
+        setText(uploadButton.querySelector("span"), t.uploadButtonText);
+        setText(
+          playerPlaceholder.querySelector(".font-comic-title"),
+          t.playerPlaceholderTitle
+        );
+        setText(
+          playerPlaceholder.querySelector("p"),
+          t.playerPlaceholderSubtitle
+        );
+
+        if (videoTitle.dataset.isPlaceholder === "true")
+          setText(videoTitle, t.videoTitlePlaceholder);
+        if (uploadDate.dataset.isPlaceholder === "true")
+          setText(uploadDate, t.uploadDatePlaceholder);
+
+        setText(watchLaterBtn, t.watchLaterButton);
+        setText(addToPlaylistBtn, t.playlistButton);
+        setText(downloadVideoBtn, t.downloadButton);
+        setText(descriptionHeader, t.descriptionHeader);
+        if (videoDescription.dataset.isPlaceholder === "true")
+          setText(videoDescription, t.descriptionPlaceholder);
+
+        setText(commentsHeader, t.commentsHeader);
+        setPlaceholder(usernameInput, t.usernamePlaceholder);
+        setPlaceholder(commentInput, t.commentPlaceholder);
+        setText(submitCommentBtn, t.submitCommentButton);
+        setText(commentPlaceholder, t.noCommentsYet);
+
+        setText(recommendationsHeader, t.recommendationsHeader);
+        setText(recommendationsPlaceholder, t.recommendationsPlaceholder);
+
+        setText(secretCodeTitle, t.secretCodeTitle);
+        setText(secretCodePrompt, t.secretCodePrompt);
+        setText(cancelCodeBtn, t.cancelButton);
+        setText(submitCodeBtn, t.submitCodeButton);
+
+        setText(previewTitle, t.previewTitle);
+        setPlaceholder(previewTitleInput, t.previewTitlePlaceholder);
+        setPlaceholder(previewDescriptionInput, t.previewDescPlaceholder);
+        setText(tagLabel, t.tagLabel);
+        setPlaceholder(previewTagInput, t.tagPlaceholder);
+        setText(cancelPreviewBtn, t.cancelButton);
+        setText(finalizeUploadBtn, t.finalizeUploadButton);
+
+        setText(playlistTitle, t.playlistTitle);
+        setPlaceholder(newPlaylistName, t.newPlaylistPlaceholder);
+        setText(createNewPlaylistBtn, t.createPlaylistButton);
+
+        setText(closeComicAlert, t.alertOkButton);
+
+        const video = videoCollection.find((v) => v.id === currentVideoId);
+        if (video) {
+          setText(
+            uploadDate,
+            `${t.uploadDatePrefix} ${formatDate(video.uploadDate, lang)}`
+          );
+        }
+      }
+
+      function setTheme(theme) {
+        currentTheme = theme;
+        document.body.classList.toggle("theme-jepang", theme === "jepang");
+      }
+
+      // --- EVENT LISTENERS ---
+      langSwitchBtn.addEventListener("click", () => {
+        const newLang = currentLanguage === "id" ? "en" : "id";
+        setLanguage(newLang);
+      });
+
+      themeSwitchBtn.addEventListener("click", () => {
+        const newTheme = currentTheme === "amerika" ? "jepang" : "amerika";
+        setTheme(newTheme);
+      });
+
+      uploadButton.addEventListener("click", () => {
+        const panel = secretCodeModal.querySelector(".comic-panel");
+        panel.classList.remove("animate-zoom-in");
+        secretCodeModal.classList.remove("hidden");
+        void panel.offsetWidth;
+        panel.classList.add("animate-zoom-in");
+        secretCodeInput.focus();
+      });
+      videoUploadInput.addEventListener("change", handleFileUpload);
+
+      const handleLikeDislike = (button, videoProperty, countElement) => {
+        const video = videoCollection.find((v) => v.id === currentVideoId);
+        if (video) {
+          video[videoProperty]++;
+          countElement.textContent = video[videoProperty];
+          button.classList.remove("animate-pop");
+          void button.offsetWidth;
+          button.classList.add("animate-pop");
+        }
+      };
+      likeBtn.addEventListener("click", () =>
+        handleLikeDislike(likeBtn, "likes", likeCount)
+      );
+      dislikeBtn.addEventListener("click", () =>
+        handleLikeDislike(dislikeBtn, "dislikes", dislikeCount)
+      );
+
+      mainVideoPlayer.addEventListener("play", updatePlayButton);
+      mainVideoPlayer.addEventListener("pause", updatePlayButton);
+      mainVideoPlayer.addEventListener("timeupdate", updateProgressBar);
+      mainVideoPlayer.addEventListener("loadedmetadata", updateProgressBar);
+      mainVideoPlayer.addEventListener("volumechange", updateVolumeIcon);
+      playPauseBtnSmall.addEventListener("click", togglePlay);
+      customPlayerContainer.addEventListener("click", (e) => {
+        if (e.target.closest("#videoControls")) return;
+        togglePlay();
+      });
+      volumeBar.addEventListener("input", (e) => {
+        mainVideoPlayer.volume = e.target.value;
+        mainVideoPlayer.muted = e.target.value == 0;
+        updateVolumeIcon();
+      });
+      volumeIcon.addEventListener("click", () => {
+        mainVideoPlayer.muted = !mainVideoPlayer.muted;
+        volumeBar.value = mainVideoPlayer.muted ? 0 : mainVideoPlayer.volume;
+        updateVolumeIcon();
+      });
+      progressContainer.addEventListener("click", (e) => {
+        if (!mainVideoPlayer.duration) return;
+        const rect = progressContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        mainVideoPlayer.currentTime =
+          (x / rect.width) * mainVideoPlayer.duration;
+      });
+      const handleSecretCodeSubmit = () => {
+        if (secretCodeInput.value === UPLOAD_SECRET_CODE) {
+          secretCodeModal.classList.add("hidden");
+          videoUploadInput.click();
+        } else {
+          const modalPanel = secretCodeModal.querySelector(".comic-panel");
+          modalPanel.classList.add("animate-shake");
+          setTimeout(() => modalPanel.classList.remove("animate-shake"), 500);
+          secretCodeInput.select();
+        }
+      };
+      submitCodeBtn.addEventListener("click", handleSecretCodeSubmit);
+      secretCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleSecretCodeSubmit();
+      });
+      cancelCodeBtn.addEventListener("click", () =>
+        secretCodeModal.classList.add("hidden")
+      );
+
+      finalizeUploadBtn.addEventListener("click", () => {
+        const title = previewTitleInput.value.trim();
+        if (!title) {
+          showComicAlert("alertTitleEmpty");
+          return;
+        }
+        if (!pendingFile) return;
+
+        const newVideo = {
+          id: crypto.randomUUID(),
+          name: title,
+          url: URL.createObjectURL(pendingFile),
+          uploadDate: new Date(),
+          description:
+            previewDescriptionInput.value.trim() || "Tidak ada deskripsi.",
+          likes: 0,
+          dislikes: 0,
+          comments: [],
+          tags: [...pendingTags],
+        };
+        videoCollection.push(newVideo);
+
+        pendingTags.forEach((tag) => allTags.add(tag));
+
+        localStorage.setItem("veeoAllTags", JSON.stringify([...allTags]));
+
+        if (!currentVideoId) {
+          playVideo(newVideo.id);
+        } else {
+          renderRecommendations();
+        }
+
+        previewModal.classList.add("hidden");
+        URL.revokeObjectURL(previewVideoPlayer.src);
+        pendingFile = null;
+        videoUploadInput.value = "";
+      });
+      cancelPreviewBtn.addEventListener("click", () => {
+        previewModal.classList.add("hidden");
+        URL.revokeObjectURL(previewVideoPlayer.src);
+        pendingFile = null;
+        videoUploadInput.value = "";
+      });
+      previewTagInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const tagName = e.target.value.trim().toLowerCase();
+          if (tagName && !pendingTags.has(tagName)) {
+            pendingTags.add(tagName);
+            renderSelectedTags();
+            renderSuggestedTags();
+          }
+          e.target.value = "";
+        }
+      });
+      suggestedTagsContainer.addEventListener("click", (e) => {
+        if (e.target.tagName === "BUTTON") {
+          const tagName = e.target.dataset.tag;
+          if (tagName && !pendingTags.has(tagName)) {
+            pendingTags.add(tagName);
+            renderSelectedTags();
+            renderSuggestedTags();
+          }
+        }
+      });
+      selectedTagsContainer.addEventListener("click", (e) => {
+        if (e.target.classList.contains("remove-tag-btn")) {
+          const tagName = e.target.dataset.tag;
+          pendingTags.delete(tagName);
+          renderSelectedTags();
+          renderSuggestedTags();
+        }
+      });
+
+      addToPlaylistBtn.addEventListener("click", () => {
+        if (currentVideoId) {
+          const panel = playlistModal.querySelector(".comic-panel");
+          panel.classList.remove("animate-zoom-in");
+          playlistModal.classList.remove("hidden");
+          void panel.offsetWidth;
+          panel.classList.add("animate-zoom-in");
+          renderPlaylists();
+        } else {
+          showComicAlert("alertVideoFirst");
+        }
+      });
+      closePlaylistModal.addEventListener("click", () =>
+        playlistModal.classList.add("hidden")
+      );
+      createNewPlaylistBtn.addEventListener("click", () => {
+        const name = newPlaylistName.value.trim();
+        if (name) {
+          playlists.push({ id: crypto.randomUUID(), name, videoIds: [] });
+          newPlaylistName.value = "";
+          renderPlaylists();
+        }
+      });
+      commentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!currentVideoId) {
+          showComicAlert("alertCommentFirst");
+          return;
+        }
+        const username = usernameInput.value.trim();
+        const text = commentInput.value.trim();
+        if (username && text) {
+          const video = videoCollection.find((v) => v.id === currentVideoId);
+          const newComment = {
+            id: crypto.randomUUID(),
+            username,
+            text,
+            timestamp: new Date(),
+          };
+          video.comments.push(newComment);
+
+          commentPlaceholder.classList.add("hidden");
+          const commentEl = document.createElement("div");
+          commentEl.className =
+            "comic-panel p-3 bg-yellow-50 animate-fade-in-up";
+          commentEl.innerHTML = `<div class="flex justify-between items-center mb-1"><p class="font-bold text-blue-600">${
+            newComment.username
+          }</p><p class="text-xs text-gray-500">${formatDate(
+            newComment.timestamp,
+            currentLanguage
+          )}</p></div><p class="text-gray-800">${newComment.text}</p>`;
+          commentList.prepend(commentEl);
+
+          usernameInput.value = "";
+          commentInput.value = "";
+        }
+      });
+
+      fullscreenBtn.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", () => {
+        fullscreenBtn.innerHTML = document.fullscreenElement
+          ? fullscreenExitSVG
+          : fullscreenEnterSVG;
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const activeEl = document.activeElement;
+        const isTyping =
+          activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA";
+
+        if (e.key === "/") {
+          if (!isTyping) {
+            e.preventDefault();
+            usernameInput.focus();
+          }
+          return;
+        }
+        if (isTyping) return;
+        if (
+          ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(
+            e.key
+          )
+        ) {
+          e.preventDefault();
+        }
+
+        switch (e.key.toLowerCase()) {
+          case "f":
+            toggleFullscreen();
+            break;
+          case "escape":
+            if (document.fullscreenElement) {
+              document.exitFullscreen();
+            }
+            break;
+          case " ":
+            togglePlay();
+            break;
+          case "arrowright":
+            mainVideoPlayer.currentTime = Math.min(
+              mainVideoPlayer.duration,
+              mainVideoPlayer.currentTime + 5
+            );
+            break;
+          case "arrowleft":
+            mainVideoPlayer.currentTime = Math.max(
+              0,
+              mainVideoPlayer.currentTime - 5
+            );
+            break;
+          case "arrowup":
+            mainVideoPlayer.volume = Math.min(1, mainVideoPlayer.volume + 0.1);
+            volumeBar.value = mainVideoPlayer.volume;
+            break;
+          case "arrowdown":
+            mainVideoPlayer.volume = Math.max(0, mainVideoPlayer.volume - 0.1);
+            volumeBar.value = mainVideoPlayer.volume;
+            break;
+          case "m":
+            mainVideoPlayer.muted = !mainVideoPlayer.muted;
+            break;
+          case "d":
+            if (e.ctrlKey) {
+              e.preventDefault();
+              if (currentVideoId) {
+                downloadVideoBtn.click();
+              }
+            }
+            break;
+        }
+      });
+
+      // --- INISIALISASI ---
+      function initializeApp() {
+        const savedTags = localStorage.getItem("veeoAllTags");
+        if (savedTags) {
+          allTags = new Set(JSON.parse(savedTags));
+        }
+
+        fullscreenBtn.classList.remove("hidden");
+        fullscreenBtn.innerHTML = fullscreenEnterSVG;
+
+        videoTitle.dataset.isPlaceholder = "true";
+        uploadDate.dataset.isPlaceholder = "true";
+        videoDescription.dataset.isPlaceholder = "true";
+        setLanguage("id");
+        renderRecommendations();
+        updatePlayButton();
+        updateVolumeIcon();
+      }
+
+      initializeApp();
+    </script>
+  </body>
+</html>
